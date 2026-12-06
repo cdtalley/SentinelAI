@@ -338,9 +338,9 @@ python scripts/capture_portfolio_assets.py --with-docker --wait-ready 600
 
 For a manual flow, use **`scripts/capture_dashboard_screenshot.py`** with **`--seed-first`**, or run **`python scripts/seed_demo_traffic.py`** once before opening Streamlit. Optional `--out` on the legacy capture script; portfolio script writes fixed paths under `docs/screenshots/`.
 
-### 14.1 Next.js catalog console (portfolio / Upwork)
+### 14.1 Next.js catalog console
 
-The **`frontend/`** app is a production-style ops console: **`/dashboard`** (KPIs, decision mix, WebSocket incident stream, scoring sandbox with SHAP), **`/lookup`**, **`/model-health`**. It ships Open Graph metadata and a **`docker compose`** service so the full stack can run together.
+The **`frontend/`** app is an operations console: **`/dashboard`** (KPIs, decision mix, WebSocket incident stream, scoring sandbox with SHAP), **`/lookup`**, **`/model-health`**. It ships Open Graph metadata and a **`docker compose`** service so the full stack can run together.
 
 **Local dev (best for screen recordings):** bring up API + Postgres, then:
 
@@ -407,4 +407,4 @@ Training uses the public **[ULB Credit Card Fraud Detection](https://www.kaggle.
 
 ## 18. License
 
-Add a `LICENSE` file (e.g. MIT, Apache-2.0) when distributing beyond private portfolio use. Until then, treat the repository as **reference / private** unless you explicitly open-source it.
+No `LICENSE` file is included, so all rights are reserved. Contact the author for reuse terms.

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Literal
 from uuid import uuid4
 
@@ -79,7 +79,9 @@ class PredictionResult(BaseModel):
     top_shap_features: list[SHAPFeature]
     is_cold_start: bool
     processing_time_ms: float
-    predicted_at: datetime = Field(default_factory=datetime.utcnow)
+    predicted_at: datetime = Field(
+        default_factory=lambda: datetime.now(UTC).replace(tzinfo=None)  # naive UTC, as stored in Postgres
+    )
 
 
 class PredictionWithExplanation(PredictionResult):

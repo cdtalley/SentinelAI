@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
+from datetime import UTC, datetime
 
 from sqlalchemy import JSON, Boolean, DateTime, Float, Integer, String, Text
 from sqlalchemy.dialects.postgresql import UUID
@@ -34,7 +34,9 @@ class TransactionLog(Base):
     explanation: Mapped[str | None] = mapped_column(Text, nullable=True)
     processing_time_ms: Mapped[float | None] = mapped_column(Float, nullable=True)
     predicted_at: Mapped[datetime] = mapped_column(
-        DateTime, default=datetime.utcnow, index=True
+        DateTime,
+        default=lambda: datetime.now(UTC).replace(tzinfo=None),  # naive UTC, matches column type
+        index=True,
     )
 
 

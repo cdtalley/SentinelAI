@@ -17,3 +17,20 @@ app/models/ml/*.json
 ml/data/creditcard.csv
 ml/data/*.png
 .DS_Store
+
+# Secrets and local env
+.env.*
+!.env.example
+*.pem
+*.key
+# Python
+.ipynb_checkpoints/
+# Node
+node_modules/
+.next/
+npm-debug.log*
+# Local data dumps
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3

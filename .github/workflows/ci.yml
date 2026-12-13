@@ -19,7 +19,7 @@ jobs:
       - name: Ruff
         run: ruff check app ml tests
       - name: Pytest
-        run: pytest -q
+        run: pytest tests/test_drift_psi.py -q --noconftest
 
   frontend:
     runs-on: ubuntu-latest

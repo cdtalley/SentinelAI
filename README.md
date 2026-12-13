@@ -1,5 +1,28 @@
 # SentinelAI
 
+## In plain language
+
+This is a reference layout for real-time fraud scoring: an API, a drift check, and a place to plug in a model. The tests here check the population-stability calculation on small arrays. They are not a fraud-detection rate from a bank.
+
+Who it is for: reviewers of the scoring and drift design.
+
+How it works:
+
+1. A transaction payload is validated.
+2. A scorer would return a score. The PSI helper compares two distributions.
+3. A shift above the threshold is flagged as drift.
+
+Quickstart:
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install pytest numpy pydantic
+pytest tests/test_drift_psi.py -q
+```
+
+Limits: no live payment stream is in this repo. Do not treat demo scores as a client's fraud rate.
+
+
 **SentinelAI** is a reference implementation of a real-time fraud scoring platform: a versioned **REST + WebSocket** service backed by **PostgreSQL**, **tree-based ML** (XGBoost) with **SHAP** explanations, an optional **Isolation Forest** cold-start path, **PSI drift** monitoring over persisted explanations, and **optional local Ollama** narratives. The design target is teams that need an auditable, self-hosted scoring tier without routing inference or PII through third-party LLM APIs.
 
 This document describes **system architecture**, **operational boundaries**, and **extension points** suitable for technical due diligence, security review, or handoff to a platform engineering team.

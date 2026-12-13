@@ -80,7 +80,8 @@ class PredictionResult(BaseModel):
     is_cold_start: bool
     processing_time_ms: float
     predicted_at: datetime = Field(
-        default_factory=lambda: datetime.now(UTC).replace(tzinfo=None)  # naive UTC, as stored in Postgres
+        # naive UTC, as stored in Postgres
+        default_factory=lambda: datetime.now(UTC).replace(tzinfo=None)
     )
 
 

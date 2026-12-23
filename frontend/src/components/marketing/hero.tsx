@@ -14,8 +14,8 @@ import {
 const features = [
   {
     icon: Zap,
-    title: "Sub-10ms scoring",
-    body: "Vectorized inference path with structured latency telemetry (p95, error rate).",
+    title: "Low-latency scoring",
+    body: "Inference off the event loop with per-request processing-time telemetry on the metrics window.",
   },
   {
     icon: Radio,

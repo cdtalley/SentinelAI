@@ -1,5 +1,7 @@
 # SentinelAI
 
+SentinelAI scores payment transactions for fraud risk and returns an approve, review, or block decision in real time. It is a self-hosted scoring service for teams that need an auditable decision trail without sending payment data to third-party AI APIs.
+
 **SentinelAI** is a reference implementation of a real-time fraud scoring platform: a versioned **REST + WebSocket** service backed by **PostgreSQL**, **tree-based ML** (XGBoost) with **SHAP** explanations, an optional **Isolation Forest** cold-start path, **PSI drift** monitoring over persisted explanations, and **optional local Ollama** narratives. The design target is teams that need an auditable, self-hosted scoring tier without routing inference or PII through third-party LLM APIs.
 
 This document describes **system architecture**, **operational boundaries**, and **extension points** suitable for technical due diligence, security review, or handoff to a platform engineering team.
@@ -311,14 +313,15 @@ Environment:
 - `SENTINEL_API_BASE` — default `http://127.0.0.1:8000/api/v1`
 - `SENTINEL_API_KEY` — when the API runs with `AUTH_MODE=api_key`
 
-**Upwork / marketing assets** live under **`docs/screenshots/`**:
+**Upwork / marketing assets** committed under **`docs/screenshots/`**:
 
 | File | What it is |
 |------|------------|
 | **`upwork-thumbnail.png`** | **1200×630** v2 — high-contrast catalog hero (default for listings). |
 | **`upwork-thumbnail-v1.png`** | **1200×630** v1 — classic gradient + stat tiles (reproducible from script). |
 | **`upwork-dashboard.png`** | Full-page Streamlit ops dashboard (charts + audit trail). |
-| **`next-console-dashboard.png`** | Next.js `/dashboard` (when capture script finds a dev server). |
+
+`scripts/capture_portfolio_assets.py` can also write **`next-console-dashboard.png`** when a Next.js console is reachable; that file is optional and not checked in by default.
 
 **Elite preview (no Docker)** — regenerates the dashboard PNG with curated demo telemetry + hidden Streamlit chrome:
 
